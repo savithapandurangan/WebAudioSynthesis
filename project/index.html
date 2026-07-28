@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nocturne — a synthesizer that lives in your browser</title>
+<meta name="description" content="A 16-step, 4-voice synthesizer built entirely with the Web Audio API. No samples, no dependencies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="unit">
+
+  <!-- HERO / NAMEPLATE -->
+  <header class="plate hero">
+    <div class="hero__eyebrow">16-STEP · 4-VOICE · WEB AUDIO SYNTHESIS</div>
+    <h1 class="hero__title">NOCTURNE</h1>
+    <p class="hero__sub">A synthesizer that lives entirely in your browser tab. Click steps to build a loop, drag the knobs to shape it, press play to hear it move.</p>
+    <div class="hero__screws">
+      <span class="screw"></span><span class="screw"></span><span class="screw"></span><span class="screw"></span>
+    </div>
+  </header>
+
+  <!-- TRANSPORT -->
+  <section class="plate transport" aria-label="Transport controls">
+    <button id="playBtn" class="transport__play" aria-pressed="false">
+      <svg id="playIcon" viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      <span id="playLabel">PLAY</span>
+    </button>
+
+    <div class="knob-group">
+      <div class="knob" id="knobBpm" data-min="60" data-max="180" data-val="112" data-step="1">
+        <div class="knob__dial"><div class="knob__indicator"></div></div>
+        <div class="knob__label">TEMPO</div>
+        <div class="knob__value" id="valBpm">112</div>
+      </div>
+
+      <div class="knob" id="knobSwing" data-min="0" data-max="60" data-val="0" data-step="1">
+        <div class="knob__dial"><div class="knob__indicator"></div></div>
+        <div class="knob__label">SWING</div>
+        <div class="knob__value" id="valSwing">0%</div>
+      </div>
+
+      <div class="knob" id="knobMaster" data-min="0" data-max="100" data-val="70" data-step="1">
+        <div class="knob__dial"><div class="knob__indicator"></div></div>
+        <div class="knob__label">MASTER</div>
+        <div class="knob__value" id="valMaster">70</div>
+      </div>
+    </div>
+
+    <div class="transport__utility">
+      <button class="btn btn--ghost" id="randomBtn" title="Generate a random pattern">DICE</button>
+      <button class="btn btn--ghost" id="clearBtn" title="Clear all steps">CLEAR</button>
+      <div class="slots">
+        <span class="slots__label">MEMORY</span>
+        <button class="btn btn--slot" data-slot="1">A</button>
+        <button class="btn btn--slot" data-slot="2">B</button>
+        <button class="btn btn--slot" data-slot="3">C</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OSCILLOSCOPE -->
+  <section class="plate scope" aria-label="Live waveform">
+    <div class="scope__frame">
+      <canvas id="scope" width="1000" height="180"></canvas>
+      <div class="scope__grid"></div>
+    </div>
+    <div class="scope__caption">
+      <span>SIGNAL OUT</span>
+      <span id="stepReadout">STEP 01 / 16</span>
+    </div>
+  </section>
+
+  <!-- SEQUENCER -->
+  <section class="plate sequencer" aria-label="Step sequencer">
+    <div class="track-row track-row--head">
+      <div class="track-row__meta"></div>
+      <div class="track-row__steps track-row__steps--ruler">
+        <span>1</span><span></span><span></span><span></span>
+        <span>5</span><span></span><span></span><span></span>
+        <span>9</span><span></span><span></span><span></span>
+        <span>13</span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="track-row" data-track="kick">
+      <div class="track-row__meta">
+        <button class="mute" data-track="kick" aria-label="Mute kick"></button>
+        <span class="track-row__name">KICK</span>
+        <span class="track-row__tag">SINE · SUB DROP</span>
+      </div>
+      <div class="track-row__steps" data-steps-for="kick"></div>
+    </div>
+
+    <div class="track-row" data-track="snare">
+      <div class="track-row__meta">
+        <button class="mute" data-track="snare" aria-label="Mute snare"></button>
+        <span class="track-row__name">SNARE</span>
+        <span class="track-row__tag">NOISE · BANDPASS</span>
+      </div>
+      <div class="track-row__steps" data-steps-for="snare"></div>
+    </div>
+
+    <div class="track-row" data-track="hat">
+      <div class="track-row__meta">
+        <button class="mute" data-track="hat" aria-label="Mute hat"></button>
+        <span class="track-row__name">HAT</span>
+        <span class="track-row__tag">NOISE · HIGHPASS</span>
+      </div>
+      <div class="track-row__steps" data-steps-for="hat"></div>
+    </div>
+
+    <div class="track-row" data-track="lead">
+      <div class="track-row__meta">
+        <button class="mute" data-track="lead" aria-label="Mute lead"></button>
+        <span class="track-row__name">LEAD</span>
+        <span class="track-row__tag">SAW · A MINOR ARP</span>
+      </div>
+      <div class="track-row__steps" data-steps-for="lead"></div>
+    </div>
+  </section>
+
+  <footer class="plate footer">
+    <p>Built with vanilla JavaScript and the Web Audio API — no audio samples, no libraries, no build step. Fork it, break it, retune it.</p>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
